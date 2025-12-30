@@ -5,18 +5,16 @@ import com.example.ecomx.dto.UserUpdateRequest;
 import com.example.ecomx.dto.UserResponse;
 import com.example.ecomx.services.UserService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/user")
 public class UserController {
 
-    private final UserService userService;
-
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
+    @Autowired
+    private  UserService userService;
 
     @PostMapping("/create")
     @ResponseStatus(HttpStatus.CREATED)

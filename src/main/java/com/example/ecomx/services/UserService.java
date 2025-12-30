@@ -5,6 +5,8 @@ import com.example.ecomx.dto.UserUpdateRequest;
 import com.example.ecomx.dto.UserResponse;
 import com.example.ecomx.entity.User;
 import com.example.ecomx.repository.UserRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -12,22 +14,20 @@ import java.util.UUID;
 @Service
 public class UserService {
 
-    private final UserRepository userRepository;
-
-    // Constructor injection
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private UserRepository userRepository;
 
     // Create user
     public UserResponse createUser(UserCreateRequest request) {
-        User user = new User();
-        user.setUuid(UUID.randomUUID().toString());
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setEmail(request.getEmail());
-        user.setPhone(request.getPhone());
-        user.setPassword(request.getPassword()); // hash in future
+
+        User user=User.Builder.user()
+                .withFirstName(request.getFirstName())
+                .withLastName(request.getLastName())
+                .withEmail(request.getEmail())
+                .withPhone(request.getPhone())
+                .withPassword(request.getPassword())
+                .build();
+
         User savedUser = userRepository.save(user);
         return mapToResponse(savedUser);
     }

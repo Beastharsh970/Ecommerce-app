@@ -1,14 +1,15 @@
 package com.example.ecomx.entity;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.LocalDateTime;
+import lombok.*;
+
+import java.util.UUID;
 
 @Entity
-@Table(name = "users")
-public class User {
+@Table(name = "user")
+@Data
+public class User extends AbstractAuditEntity{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,10 +18,9 @@ public class User {
     @Column(nullable = false, unique = true)
     private String uuid;
 
-    @Column(name = "first_name", nullable = false)
+    @Column(nullable = false)
     private String firstName;
 
-    @Column(name = "last_name")
     private String lastName;
 
     @Column(nullable = false, unique = true)
@@ -32,67 +32,91 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    @CreationTimestamp
-    private LocalDateTime createdAt;
-
-    @UpdateTimestamp
-    private LocalDateTime updatedAt;
-
-    // Getters and Setters
-
-    public Long getId() {
-        return id;
+    @PrePersist
+    protected void onCreate() {
+        if (this.uuid == null) {
+            this.uuid = UUID.randomUUID().toString();
+        }
     }
 
-    public String getUuid() {
-        return uuid;
+    public static interface FirstNameStep {
+        LastNameStep withFirstName(String firstName);
     }
 
-    public void setUuid(String uuid) {
-        this.uuid = uuid;
+    public static interface LastNameStep {
+        EmailStep withLastName(String lastName);
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public static interface EmailStep {
+        PhoneStep withEmail(String email);
     }
 
-    public String getFirstName() {
-        return firstName;
+    public static interface PhoneStep {
+        PasswordStep withPhone(String phone);
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public static interface PasswordStep {
+        BuildStep withPassword(String password);
     }
 
-    public String getLastName() {
-        return lastName;
+    public static interface BuildStep {
+        User build();
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
 
-    public String getEmail() {
-        return email;
-    }
+    public static class Builder implements FirstNameStep, LastNameStep, EmailStep, PhoneStep, PasswordStep, BuildStep {
+        private String firstName;
+        private String lastName;
+        private String email;
+        private String phone;
+        private String password;
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+        private Builder() {
+        }
 
-    public String getPhone() {
-        return phone;
-    }
+        public static FirstNameStep user() {
+            return new Builder();
+        }
 
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
+        @Override
+        public LastNameStep withFirstName(String firstName) {
+            this.firstName = firstName;
+            return this;
+        }
 
-    public String getPassword() {
-        return password;
-    }
+        @Override
+        public EmailStep withLastName(String lastName) {
+            this.lastName = lastName;
+            return this;
+        }
 
-    public void setPassword(String password) {
-        this.password = password;
+        @Override
+        public PhoneStep withEmail(String email) {
+            this.email = email;
+            return this;
+        }
+
+        @Override
+        public PasswordStep withPhone(String phone) {
+            this.phone = phone;
+            return this;
+        }
+
+        @Override
+        public BuildStep withPassword(String password) {
+            this.password = password;
+            return this;
+        }
+
+        @Override
+        public User build() {
+            User user = new User();
+            user.setFirstName(this.firstName);
+            user.setLastName(this.lastName);
+            user.setEmail(this.email);
+            user.setPhone(this.phone);
+            user.setPassword(this.password);
+            return user;
+        }
     }
 }

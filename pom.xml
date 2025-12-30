@@ -15,7 +15,7 @@
 	<artifactId>ecomx</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>ecomx</name>
-	<description>Demo project for Spring Boot</description>
+	<description>An Ecommerce Application with Spring Boot</description>
 	
 	<properties>
 		<java.version>21</java.version>
@@ -47,7 +47,7 @@
 			<artifactId>spring-boot-starter-validation</artifactId>
 		</dependency>
 
-		<!-- Lombok (optional) -->
+		<!-- Lombok -->
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
