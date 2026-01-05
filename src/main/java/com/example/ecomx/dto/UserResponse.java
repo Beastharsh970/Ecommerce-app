@@ -8,15 +8,17 @@ public class UserResponse {
     private String lastName;
     private String email;
     private String phone;
+    private String role;
 
     public UserResponse(Long id, String uuid, String firstName,
-            String lastName, String email, String phone) {
+            String lastName, String email, String phone, String role) {
         this.id = id;
         this.uuid = uuid;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.phone = phone;
+        this.role = role;
     }
 
     // Getters only
@@ -43,5 +45,9 @@ public class UserResponse {
 
     public String getPhone() {
         return phone;
+    }
+
+    public String getRole() {
+        return role;
     }
 }
