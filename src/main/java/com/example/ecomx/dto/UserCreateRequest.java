@@ -23,6 +23,9 @@ public class UserCreateRequest {
     @Size(min = 6)
     private String password;
 
+    @NotBlank
+    private String role;
+
     // Getters and Setters
     public String getFirstName() {
         return firstName;
@@ -62,5 +65,13 @@ public class UserCreateRequest {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

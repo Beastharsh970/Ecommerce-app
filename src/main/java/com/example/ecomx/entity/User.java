@@ -32,6 +32,10 @@ public class User extends AbstractAuditEntity{
     @Column(nullable = false)
     private String password;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
+
     @PrePersist
     protected void onCreate() {
         if (this.uuid == null) {
@@ -56,7 +60,11 @@ public class User extends AbstractAuditEntity{
     }
 
     public static interface PasswordStep {
-        BuildStep withPassword(String password);
+        RoleStep withPassword(String password);
+    }
+
+    public static interface RoleStep {
+        BuildStep withRole(Role role);
     }
 
     public static interface BuildStep {
@@ -64,12 +72,13 @@ public class User extends AbstractAuditEntity{
     }
 
 
-    public static class Builder implements FirstNameStep, LastNameStep, EmailStep, PhoneStep, PasswordStep, BuildStep {
+    public static class Builder implements FirstNameStep, LastNameStep, EmailStep, PhoneStep, PasswordStep, RoleStep, BuildStep {
         private String firstName;
         private String lastName;
         private String email;
         private String phone;
         private String password;
+        private Role role;
 
         private Builder() {
         }
@@ -103,8 +112,14 @@ public class User extends AbstractAuditEntity{
         }
 
         @Override
-        public BuildStep withPassword(String password) {
+        public RoleStep withPassword(String password) {
             this.password = password;
+            return this;
+        }
+
+        @Override
+        public BuildStep withRole(Role role) {
+            this.role = role;
             return this;
         }
 
@@ -116,6 +131,7 @@ public class User extends AbstractAuditEntity{
             user.setEmail(this.email);
             user.setPhone(this.phone);
             user.setPassword(this.password);
+            user.setRole(this.role);
             return user;
         }
     }

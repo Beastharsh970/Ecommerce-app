@@ -3,6 +3,7 @@ package com.example.ecomx.services;
 import com.example.ecomx.dto.UserCreateRequest;
 import com.example.ecomx.dto.UserUpdateRequest;
 import com.example.ecomx.dto.UserResponse;
+import com.example.ecomx.entity.Role;
 import com.example.ecomx.entity.User;
 import com.example.ecomx.repository.UserRepository;
 
@@ -20,12 +21,20 @@ public class UserService {
     // Create user
     public UserResponse createUser(UserCreateRequest request) {
 
+        Role role;
+        try {
+            role = Role.valueOf(request.getRole().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            role = Role.BUYER; // Default to BUYER if invalid role
+        }
+
         User user=User.Builder.user()
                 .withFirstName(request.getFirstName())
                 .withLastName(request.getLastName())
                 .withEmail(request.getEmail())
                 .withPhone(request.getPhone())
                 .withPassword(request.getPassword())
+                .withRole(role)
                 .build();
 
         User savedUser = userRepository.save(user);
@@ -65,6 +74,7 @@ public class UserService {
                 user.getFirstName(),
                 user.getLastName(),
                 user.getEmail(),
-                user.getPhone());
+                user.getPhone(),
+                user.getRole().name());
     }
 }
